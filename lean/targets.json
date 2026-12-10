@@ -9,5 +9,41 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-022707-815D-AnholcerConjecture28AlonTarsi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every field $K$, every finite hypergraph $H=(V,E)$ with a nonempty vertex set, and every fully unbalanced hypergraph polynomial $p$ of $H$ over $K$, Conjecture 28 asserts the following bound for $p$ with its given coefficients.\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$\n\nTrureTuring formalized a counterexample over $K=\\mathbb{F}_3$. Take $V=\\{1,2,3\\}$ and three occurrences of the edge $\\{1,2,3\\}$, each with coefficient vector $(1,1,-1)$ in vertex order. Then $p$ is fully unbalanced, $\\operatorname{ed}(H)=1$, and\n\n$$p=(x_1+x_2-x_3)^3=x_1^3+x_2^3-x_3^3.$$\n\nHence $\\operatorname{AT}(p)=4>3=2\\lceil\\operatorname{ed}(H)\\rceil+1$.",
+          "title": "Anholcer et al.’s Conjecture 28 on the Alon–Tarsi bound for fully unbalanced hypergraph polynomials",
+          "value": "The conjecture asks whether induced edge density gives an Alon–Tarsi upper bound for the given fully unbalanced hypergraph polynomial over every field."
+        },
+        "zh": {
+          "statement": "对任意域 $K$、任意顶点集非空的有限超图 $H=(V,E)$，以及 $H$ 在 $K$ 上的任意完全不平衡超图多项式 $p$，猜想 28 断言用给定系数构成的 $p$ 满足下列上界。\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$\n\nTrureTuring 形式化了域 $K=\\mathbb{F}_3$ 上的一个反例。取 $V=\\{1,2,3\\}$，令边 $\\{1,2,3\\}$ 出现三次，每次按顶点顺序取系数向量 $(1,1,-1)$。此时 $p$ 完全不平衡，$\\operatorname{ed}(H)=1$，且有\n\n$$p=(x_1+x_2-x_3)^3=x_1^3+x_2^3-x_3^3.$$\n\n因此 $\\operatorname{AT}(p)=4>3=2\\lceil\\operatorname{ed}(H)\\rceil+1$。",
+          "title": "Anholcer 等人的猜想 28（完全不平衡超图多项式的 Alon–Tarsi 上界）",
+          "value": "这个猜想询问诱导边密度能否在任意域上给出指定的完全不平衡超图多项式的 Alon–Tarsi 数上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Bartłomiej Bosek",
+          "Grzegorz Gutowski",
+          "Michał Lasoń",
+          "Jakub Przybyło",
+          "Oriol Serra",
+          "Michał Tuczyński",
+          "Lluís Vena",
+          "Mariusz Zając"
+        ],
+        "locator": "arXiv:2501.00157v2, §5, “Remarks and open problems”, Conjecture 28, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring contributors formalized the characteristic-three counterexample in D5/S3/Combinatorics/Hypergraphs/AlonTarsiRefutation.lean at commit 127a4c4469f9961df7d842b65d95551a569210a7. Its result declaration refutes Conjecture 28 by negating the disjunction that contains it.",
+        "revision": "35b2d12f16b5343bab53a84f9a714b084a7629e4",
+        "sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a"
+      },
+      "state": "preparing",
+      "target_digest": "36f07adb8535e8c7fae6082504dbd643d9f0ee0d9ec2f57450ede8ab0fdce6bf"
+    }
+  }
 }
