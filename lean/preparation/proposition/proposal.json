@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every field $K$, every finite hypergraph $H=(V,E)$ with a nonempty vertex set",
+      "id": "domain",
+      "lean_fragment": "  ∀ (K : Type) [Field K] (n m : ℕ) [NeZero n]\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same subset may occur more than once, and each occurrence is counted separately.",
+      "id": "edge-occurrences",
+      "lean_fragment": "H : Fin m → Finset (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge occurrence $e\\in E$ is a subset of $V$ with $|e|\\ge 2$.",
+      "id": "edge-size",
+      "lean_fragment": "(∀ e, 2 ≤ (H e).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose $a_{e,v}\\in K\\setminus\\{0\\}$ for every $e\\in E$ and every $v\\in e$",
+      "id": "incident-coefficients",
+      "lean_fragment": "(∀ e v, v ∈ H e → a e v ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p=\\prod_{e\\in E}\\left(\\sum_{v\\in e}a_{e,v}x_v\\right).$$",
+      "id": "edge-polynomial",
+      "lean_fragment": "noncomputable def AnholcerConjecture28.edgePolynomial {K : Type*} [CommSemiring K] {n m : ℕ}\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K) : MvPolynomial (Fin n) K :=\n  ∏ e, ∑ v ∈ H e, C (a e v) * X v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial $p$ is fully unbalanced if, for every $e\\in E$, there exist $u,v\\in e$ with $a_{e,u}\\ne a_{e,v}$.",
+      "id": "fully-unbalanced",
+      "lean_fragment": "(∀ e, ∃ u ∈ H e, ∃ v ∈ H e, a e u ≠ a e v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty $X\\subseteq V$, let $E(X)$ be the family of edge occurrences contained in $X$. The edge density is\n\n$$\\operatorname{ed}(H)=\\max_{\\varnothing\\ne X\\subseteq V}\\frac{|E(X)|}{|X|}.$$",
+      "id": "induced-density",
+      "lean_fragment": "def AnholcerConjecture28.edgeCount {n m : ℕ} (H : Fin m → Finset (Fin n)) (S : Finset (Fin n)) : ℕ :=\n  (Finset.univ.filter fun e => H e ⊆ S).card\n\n/-- The source's maximum over nonempty vertex subsets, counting edge multiplicities. -/\nnoncomputable def AnholcerConjecture28.density {n m : ℕ} [NeZero n] (H : Fin m → Finset (Fin n)) : ℚ :=\n  (Finset.univ.filter fun S : Finset (Fin n) => S.Nonempty).sup'\n    (by refine ⟨Finset.univ, ?_⟩; simp) (fun S : Finset (Fin n) =>\n    (AnholcerConjecture28.edgeCount H S : ℚ) / (S.card : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\alpha\\in\\mathbb{N}^{V}$, let $c_\\alpha$ be the coefficient of $\\prod_{v\\in V}x_v^{\\alpha_v}$ in $p$. Set $S(p)=\\{\\alpha\\in\\mathbb{N}^{V}\\mid c_\\alpha\\ne 0,\\ \\sum_{v\\in V}\\alpha_v=\\deg(p)\\}$.",
+      "id": "maximum-degree-support",
+      "lean_fragment": "∃ d : Fin n →₀ ℕ, p.coeff d ≠ 0 ∧ (d.sum fun _ e => e) = p.totalDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{AT}(p)=1+\\min_{\\alpha\\in S(p)}\\max_{v\\in V}\\alpha_v.$$",
+      "id": "alon-tarsi-number",
+      "lean_fragment": "∃ d : Fin n →₀ ℕ, p.coeff d ≠ 0 ∧ (d.sum fun _ e => e) = p.totalDegree ∧ ∀ i, d i < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+      "id": "claimed-bound",
+      "lean_fragment": "    AnholcerConjecture28.ATAtMost (AnholcerConjecture28.edgePolynomial H a)\n      (2 * ⌈AnholcerConjecture28.density H⌉₊ + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35b2d12f16b5343bab53a84f9a714b084a7629e4",
+  "reading": {
+    "en": {
+      "contribution": "The target retains repeated occurrences, the fixed coefficient assignment and the highest-degree monomial convention. Its separate candidate disproof cites the characteristic-three refutation.",
+      "credit": "Anholcer, Bosek, Gutowski, Lasoń, Przybyło, Serra, Tuczyński, Vena and Zając posed Conjecture 28. TrureTuring contributors formalized the counterexample at commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "The conjecture asks whether induced edge density controls the Alon–Tarsi number of the given fully unbalanced hypergraph polynomial over arbitrary fields.",
+      "statement": "For every field $K$, every finite hypergraph $H=(V,E)$ with a nonempty vertex set, and every fully unbalanced hypergraph polynomial $p$ of $H$ over $K$, Conjecture 28 asserts the following bound for $p$ with its given coefficients.\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$\n\nTrureTuring formalized a counterexample over $K=\\mathbb{F}_3$. Take $V=\\{1,2,3\\}$ and three occurrences of the edge $\\{1,2,3\\}$, each with coefficient vector $(1,1,-1)$ in vertex order. Then $p$ is fully unbalanced, $\\operatorname{ed}(H)=1$, and\n\n$$p=(x_1+x_2-x_3)^3=x_1^3+x_2^3-x_3^3.$$\n\nHence $\\operatorname{AT}(p)=4>3=2\\lceil\\operatorname{ed}(H)\\rceil+1$.",
+      "title": "Anholcer et al.’s Conjecture 28 on the Alon–Tarsi bound for fully unbalanced hypergraph polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留每次边的出现、给定的系数以及最高总次数单项式的约定。单独的候选否证引用了特征三反例。",
+      "credit": "Anholcer、Bosek、Gutowski、Lasoń、Przybyło、Serra、Tuczyński、Vena 与 Zając 提出猜想 28。TrureTuring 贡献者在固定提交 127a4c4469f9961df7d842b65d95551a569210a7 中形式化了反例。",
+      "motivation": "原题询问，在任意域上，诱导边密度是否控制给定的完全不平衡超图多项式的 Alon–Tarsi 数。",
+      "statement": "对任意域 $K$、任意顶点集非空的有限超图 $H=(V,E)$，以及 $H$ 在 $K$ 上的任意完全不平衡超图多项式 $p$，猜想 28 断言用给定系数构成的 $p$ 满足下列上界。\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$\n\nTrureTuring 形式化了域 $K=\\mathbb{F}_3$ 上的一个反例。取 $V=\\{1,2,3\\}$，令边 $\\{1,2,3\\}$ 出现三次，每次按顶点顺序取系数向量 $(1,1,-1)$。此时 $p$ 完全不平衡，$\\operatorname{ed}(H)=1$，且有\n\n$$p=(x_1+x_2-x_3)^3=x_1^3+x_2^3-x_3^3.$$\n\n因此 $\\operatorname{AT}(p)=4>3=2\\lceil\\operatorname{ed}(H)\\rceil+1$。",
+      "title": "Anholcer 等人的猜想 28（完全不平衡超图多项式的 Alon–Tarsi 上界）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022707-815D-AnholcerConjecture28AlonTarsi",
+  "review_scope": {
+    "boundary_cases": "The source definitions use a nonempty vertex set for the maxima. Edgeless hypergraphs are admitted and give the constant polynomial one, density zero and Alon–Tarsi number one.",
+    "correspondence": {
+      "conclusion": "For the original input polynomial, its Alon–Tarsi number is at most twice the ceiling of the induced density plus one.",
+      "correspondence": "Fin n and Fin m enumerate vertices and occurrences. Filtering occurrence indices computes induced density. The witness exponents in ATAtMost implement the source minimum over maximal-total-degree support.",
+      "definitions": "Section 2, page 5, specifies finite hypergraphs with multiplicities, edge products of linear forms, full unbalance, induced density and the top-degree definition of the Alon–Tarsi number.",
+      "hypotheses": "The inputs are an arbitrary field, a finite nonempty vertex set, an indexed family of edges of size at least two, and nonzero coefficients on each edge with some differing incident pair.",
+      "reviewer": "site-review-UyCsgGwqsgnDabNt1MlHJZ9U9tHvJht4gzTMYy4d52o",
+      "scope": "The standalone target is Conjecture 28. Theorem 1 provides a bound after suitable coefficient permutations. Conjectures 4, 25, 26, 27 and 29 have separate original coordinates.",
+      "source_statement": "arXiv:2501.00157v2, Section 5, printed and PDF page 19, Conjecture 28, asserts a universal Alon–Tarsi upper bound for the given fully unbalanced polynomial."
+    },
+    "dependencies": "The target defines the required quantities over Mathlib multivariate polynomials and finite sets. The separate candidate disproof uses the pinned TrureTuring result through its Conjecture28 branch.",
+    "domains": "Each field K in Lean Type, each positive vertex count n, each natural edge count m and each indexed edge family and coefficient table are universally quantified. Vertex labels are Fin n and edge occurrence labels are Fin m.",
+    "nonvacuity": "The F₃ example supplies three admissible occurrences on three vertices with nonzero and unequal incident coefficients, so the prerequisites have a concrete instance.",
+    "preparer": "site-publication-35b2d12f16b5343bab53a84f9a714b084a7629e4",
+    "reviewer": "site-review-UyCsgGwqsgnDabNt1MlHJZ9U9tHvJht4gzTMYy4d52o",
+    "source_sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a",
+    "target_digest": "36f07adb8535e8c7fae6082504dbd643d9f0ee0d9ec2f57450ede8ab0fdce6bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Bartłomiej Bosek",
+      "Grzegorz Gutowski",
+      "Michał Lasoń",
+      "Jakub Przybyło",
+      "Oriol Serra",
+      "Michał Tuczyński",
+      "Lluís Vena",
+      "Mariusz Zając"
+    ],
+    "locator": "arXiv:2501.00157v2, §5, “Remarks and open problems”, Conjecture 28, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring contributors formalized the characteristic-three counterexample in D5/S3/Combinatorics/Hypergraphs/AlonTarsiRefutation.lean at commit 127a4c4469f9961df7d842b65d95551a569210a7. Its result declaration refutes Conjecture 28 by negating the disjunction that contains it.",
+    "revision": "35b2d12f16b5343bab53a84f9a714b084a7629e4",
+    "sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a"
+  },
+  "source_digest": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a",
+  "sources": {
+    "README.md": {
+      "sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.Algebra.CharP.Lemmas\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Tactic\n\nopen MvPolynomial\n\ndef AnholcerConjecture28.edgeCount {n m : ℕ} (H : Fin m → Finset (Fin n)) (S : Finset (Fin n)) : ℕ :=\n  (Finset.univ.filter fun e => H e ⊆ S).card\n\n/-- The source's maximum over nonempty vertex subsets, counting edge multiplicities. -/\nnoncomputable def AnholcerConjecture28.density {n m : ℕ} [NeZero n] (H : Fin m → Finset (Fin n)) : ℚ :=\n  (Finset.univ.filter fun S : Finset (Fin n) => S.Nonempty).sup'\n    (by refine ⟨Finset.univ, ?_⟩; simp) (fun S : Finset (Fin n) =>\n    (AnholcerConjecture28.edgeCount H S : ℚ) / (S.card : ℚ))\n\n/-- The bound AT(p) ≤ k using exactly the source's maximum-total-degree convention. -/\ndef AnholcerConjecture28.ATAtMost {K : Type*} [CommSemiring K] {n : ℕ} (p : MvPolynomial (Fin n) K) (k : ℕ) : Prop :=\n  ∃ d : Fin n →₀ ℕ, p.coeff d ≠ 0 ∧ (d.sum fun _ e => e) = p.totalDegree ∧ ∀ i, d i < k\n\n/-- Each index is an edge occurrence, so equal vertex sets retain multiplicity. -/\nnoncomputable def AnholcerConjecture28.edgePolynomial {K : Type*} [CommSemiring K] {n m : ℕ}\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K) : MvPolynomial (Fin n) K :=\n  ∏ e, ∑ v ∈ H e, C (a e v) * X v\n\n/-- Conjecture 28 of Anholcer et al., for the given fully unbalanced polynomial. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (n m : ℕ) [NeZero n]\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),\n    (∀ e, 2 ≤ (H e).card) → (∀ e v, v ∈ H e → a e v ≠ 0) →\n    (∀ e, ∃ u ∈ H e, ∃ v ∈ H e, a e u ≠ a e v) →\n    AnholcerConjecture28.ATAtMost (AnholcerConjecture28.edgePolynomial H a)\n      (2 * ⌈AnholcerConjecture28.density H⌉₊ + 1)\n",
+    "state": "preparing",
+    "target_digest": "36f07adb8535e8c7fae6082504dbd643d9f0ee0d9ec2f57450ede8ab0fdce6bf"
+  },
+  "target_id": "proposition"
+}

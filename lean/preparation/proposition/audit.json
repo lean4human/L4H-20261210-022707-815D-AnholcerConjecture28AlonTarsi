@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m = 0 is admitted. When n = 1 the edge-size constraint prevents any nonempty family of edges.",
+      "clause": "domain",
+      "conclusion": "A single target conclusion is required for every admissible input field, hypergraph and polynomial after these outer universal binders.",
+      "definitions": "The source finite vertex domain is relabelled by Fin n. The source density and exponent maximum both use a nonempty vertex set.",
+      "dependencies": "The field class supplies the field operations used by the incident linear expressions. The natural number and Fin types encode finite cardinalities and labels.",
+      "hypotheses": "Field K keeps the original arbitrary-characteristic base field. NeZero n supplies nonemptiness of the finite vertex domain.",
+      "nonvacuity": "The F₃ example supplies three admissible occurrences on three vertices with nonzero and unequal incident coefficients, so the prerequisites have a concrete instance.",
+      "quantifiers": "Each field K in Lean Type, each positive vertex count n, each natural edge count m and each indexed edge family and coefficient table are universally quantified. Vertex labels are Fin n and edge occurrence labels are Fin m.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 0 the induced edge count is zero on every eligible vertex subset, and the product is the multiplicative identity.",
+      "clause": "edge-occurrences",
+      "conclusion": "Repeated occurrences contribute separately to the density and the product used in the bound.",
+      "definitions": "A multihypergraph uses one Finset for each occurrence. The edgeCount filter runs over occurrence indices, and edgePolynomial multiplies once per index.",
+      "dependencies": "The density uses edgeCount on this same incidence map, and the polynomial product uses the same index type Fin m.",
+      "hypotheses": "The cardinality and coefficient premises apply separately at each index, including indices with the same underlying subset.",
+      "nonvacuity": "The pinned counterexample consists of three distinct occurrence indices all mapped to the full set of three vertices.",
+      "quantifiers": "There is one map value for every occurrence index e in Fin m. Distinct indices may send to an identical vertex subset.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges of size two are admitted, and an empty occurrence family satisfies the universal size premise.",
+      "clause": "edge-size",
+      "conclusion": "The target bounds the polynomial on all finite hypergraphs that satisfy this minimum size on each edge.",
+      "definitions": "The cardinality of H e counts distinct vertices of that occurrence, since H e is a finite subset of Fin n.",
+      "dependencies": "Finset.card implements the cardinality of an edge. The incidence map has codomain Finset (Fin n).",
+      "hypotheses": "Section 2 requires at least two vertices per edge, exactly the first implication premise of the target.",
+      "nonvacuity": "Each occurrence of the pinned example has three distinct vertices and meets the lower bound of two.",
+      "quantifiers": "The lower bound on cardinality is asserted for every occurrence e in Fin m.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Off-edge table entries are unconstrained and unused by the finite sum. Equal subsets at different occurrences may carry different coefficient rows.",
+      "clause": "incident-coefficients",
+      "conclusion": "The product uses the original incident coefficients of the input table. Every admissible table determines the polynomial whose bound is asserted.",
+      "definitions": "The entry a e v is the scalar on x_v in the linear form belonging to the occurrence e.",
+      "dependencies": "Every incident value is used by the factor through C (a e v) * X v. The input type supplies a field K and its zero.",
+      "hypotheses": "Membership v ∈ H e triggers the requirement that a e v be nonzero, as in Section 2.",
+      "nonvacuity": "All assigned entries of the occurrence row (1,1,−1) are nonzero in F₃, and the certificate repeats that row three times.",
+      "quantifiers": "The coefficient table is universally quantified, and the nonzero guard is imposed at every incident edge and vertex pair.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product over Fin 0 is one, and each repeated occurrence in a nonempty family still contributes its own linear factor.",
+      "clause": "edge-polynomial",
+      "conclusion": "The product uses the original incident coefficients of the input table. Every admissible table determines the polynomial whose bound is asserted.",
+      "definitions": "The inner sum ranges over vertices in H e. C embeds each incident coefficient and X is the corresponding polynomial variable.",
+      "dependencies": "The construction uses Mathlib MvPolynomial and finite sums and products indexed by the incidence data of the target.",
+      "hypotheses": "The target requires size at least two, nonzero incident coefficients and a differing pair of incident coefficients in each factor.",
+      "nonvacuity": "The pinned example’s product has three identical linear factors, and source_counterexample identifies it with polynomial.",
+      "quantifiers": "The polynomial is determined for each universally quantified incidence map and coefficient table, with one factor per occurrence.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family satisfies the all-edge condition. Over F₂ a nonempty family has no fully unbalanced assignment of nonzero incident coefficients.",
+      "clause": "fully-unbalanced",
+      "conclusion": "The inequality applies to fully unbalanced inputs under their original coefficient assignment.",
+      "definitions": "A factor is unbalanced when its incident coefficients are not all equal. Two unequal scalars give precisely that condition.",
+      "dependencies": "This hypothesis reads the same occurrence-dependent coefficient table used by edgePolynomial and compares values in the input field.",
+      "hypotheses": "The final premise of wishpool_target_prop requires both witness vertices to lie in the same edge and their coefficients to differ.",
+      "nonvacuity": "In F₃, the coefficients 1 and −1 differ on two vertices of each of the three repeated occurrences.",
+      "quantifiers": "For every occurrence e there are two incident vertices u and v whose coefficients differ. The witnesses may depend on e.",
+      "scope_and_credit": "Full unbalance is the condition of Conjecture 28. Conjecture 4 on pp. 4 and 19 quantifies over all hypergraph polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a hypergraph with no edges the ratio is zero on each eligible subset. Isolated vertices are retained in the subset domain.",
+      "clause": "induced-density",
+      "conclusion": "The rational density supplies the ceiling in the conjectured upper bound. Its nonnegativity makes the natural ceiling equal to the ordinary ceiling.",
+      "definitions": "edgeCount filters occurrence indices by containment. density takes the rational ratio of the count to S.card and the maximum of those ratios.",
+      "dependencies": "The rational denominator is computed from a finite subset with positive size. The density definition uses NeZero n to supply an eligible subset.",
+      "hypotheses": "The nonempty vertex subsets give nonzero denominators. The full vertex set is an eligible subset and every count is nonnegative.",
+      "nonvacuity": "For the pinned witness the full vertex set gives ratio 3/3 and all proper nonempty subsets give zero.",
+      "quantifiers": "The maximum ranges over all nonempty finite subsets of Fin n, counting all edge occurrences contained in each subset.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the constant polynomial one the zero exponent vector has coefficient one and total degree zero.",
+      "clause": "maximum-degree-support",
+      "conclusion": "The exponent cap is tested on a monomial that meets both support conditions used in the source definition.",
+      "definitions": "The coefficient at d is the coefficient of its monomial, and the sum of the exponents equals the total degree precisely for top-degree support.",
+      "dependencies": "MvPolynomial.coeff and MvPolynomial.totalDegree use the same exponent representation as the witness of ATAtMost.",
+      "hypotheses": "The source uses monomials with nonzero coefficients and maximal total degree. The allowed edge factors are nonzero over a field, and their product is nonzero.",
+      "nonvacuity": "The pinned certificate has total degree three and a nonzero coefficient at the pure cube used as a maximum-degree monomial.",
+      "quantifiers": "The bound existentially quantifies a natural exponent vector on the finite vertex domain, represented by a finitely supported function.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge family gives AT(1) = 1 on a nonempty vertex set, in agreement with the strict cutoff at k = 1.",
+      "clause": "alon-tarsi-number",
+      "conclusion": "An eligible exponent vector passing the strict pointwise bound exists exactly when the source Alon–Tarsi number is at most k.",
+      "definitions": "The condition d i < k for each i is equivalent to 1 + max_i d i ≤ k on the finite nonempty vertex set.",
+      "dependencies": "The finite nonempty vertex type gives the inner maximum, and the nonzero finite support of the polynomial gives the outer minimum.",
+      "hypotheses": "The source uses monomials with nonzero coefficients and maximal total degree. The allowed edge factors are nonzero over a field, and their product is nonzero.",
+      "nonvacuity": "The fixed exact_AT_bound declaration characterizes the witness polynomial by ATAtMost polynomial k if and only if 4 ≤ k.",
+      "quantifiers": "The mathematical minimum ranges over top-degree support, and the inner maximum ranges over every vertex.",
+      "scope_and_credit": "This clause belongs to the paper authors’ Conjecture 28 in arXiv:2501.00157v2. The fixed TrureTuring counterexample is separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The RHS equals one at density zero. The edgeless input satisfies the bound via the constant polynomial and zero exponent vector.",
+      "clause": "claimed-bound",
+      "conclusion": "The relation is at most, with the ceiling applied to the density before doubling. The target contains the affirmative inequality.",
+      "definitions": "ATAtMost encodes the top-degree monomial criterion. The bound is twice the natural ceiling of the induced density plus one.",
+      "dependencies": "The positive target uses edgePolynomial, density and ATAtMost. The fixed upstream result is used by the separate Solution.lean.",
+      "hypotheses": "The target applies to any field of the declared Lean universe and any finite nonempty-vertex hypergraph with all three source premises.",
+      "nonvacuity": "The pinned F₃ certificate gives AT(p) = 4 and a right-hand side of 3 under precisely these premises.",
+      "quantifiers": "The inequality applies universally after the three occurrence-level premises, to the polynomial of the original input assignment.",
+      "scope_and_credit": "The scope is the positive universal assertion in Conjecture 28. TrureTuring provides the separate disproof of this assertion through the right branch of claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d19b576e44353bcfb74ce28c549a341c44d9294cd705bece598776fb224c1215",
+  "repository": "lean4human/L4H-20261210-022707-815D-AnholcerConjecture28AlonTarsi",
+  "reviewer_operation": "site-review-UyCsgGwqsgnDabNt1MlHJZ9U9tHvJht4gzTMYy4d52o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire printed Conjecture 28 on page 19 and its Section 2 definitions on page 5 are represented by the universal field, vertex, occurrence and coefficient binders, all three occurrence premises, and the upper bound on the given product. The target retains repeated edges, the nonempty subset maximum, and the highest-total-degree coefficient test. Anholcer and coauthors are credited for the conjecture and TrureTuring contributors for the separate characteristic-three refutation.",
+  "source_digest": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a",
+  "target_id": "proposition"
+}
