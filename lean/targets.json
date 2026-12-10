@@ -24,6 +24,30 @@
           "value": "这个猜想询问诱导边密度能否在任意域上给出指定的完全不平衡超图多项式的 Alon–Tarsi 数上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The source definitions use a nonempty vertex set for the maxima. Edgeless hypergraphs are admitted and give the constant polynomial one, density zero and Alon–Tarsi number one.",
+        "correspondence": {
+          "conclusion": "For the original input polynomial, its Alon–Tarsi number is at most twice the ceiling of the induced density plus one.",
+          "correspondence": "Fin n and Fin m enumerate vertices and occurrences. Filtering occurrence indices computes induced density. The witness exponents in ATAtMost implement the source minimum over maximal-total-degree support.",
+          "definitions": "Section 2, page 5, specifies finite hypergraphs with multiplicities, edge products of linear forms, full unbalance, induced density and the top-degree definition of the Alon–Tarsi number.",
+          "hypotheses": "The inputs are an arbitrary field, a finite nonempty vertex set, an indexed family of edges of size at least two, and nonzero coefficients on each edge with some differing incident pair.",
+          "reviewer": "site-review-UyCsgGwqsgnDabNt1MlHJZ9U9tHvJht4gzTMYy4d52o",
+          "scope": "The standalone target is Conjecture 28. Theorem 1 provides a bound after suitable coefficient permutations. Conjectures 4, 25, 26, 27 and 29 have separate original coordinates.",
+          "source_statement": "arXiv:2501.00157v2, Section 5, printed and PDF page 19, Conjecture 28, asserts a universal Alon–Tarsi upper bound for the given fully unbalanced polynomial."
+        },
+        "dependencies": "The target defines the required quantities over Mathlib multivariate polynomials and finite sets. The separate candidate disproof uses the pinned TrureTuring result through its Conjecture28 branch.",
+        "domains": "Each field K in Lean Type, each positive vertex count n, each natural edge count m and each indexed edge family and coefficient table are universally quantified. Vertex labels are Fin n and edge occurrence labels are Fin m.",
+        "evidence": {
+          "audit_sha256": "d6cd24179a034cd231f081ad9f0dbebf31f91cba826b5bb114ea6b6a03dfeab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d19b576e44353bcfb74ce28c549a341c44d9294cd705bece598776fb224c1215"
+        },
+        "nonvacuity": "The F₃ example supplies three admissible occurrences on three vertices with nonzero and unequal incident coefficients, so the prerequisites have a concrete instance.",
+        "preparer": "site-publication-35b2d12f16b5343bab53a84f9a714b084a7629e4",
+        "reviewer": "site-review-UyCsgGwqsgnDabNt1MlHJZ9U9tHvJht4gzTMYy4d52o",
+        "source_sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a",
+        "target_digest": "36f07adb8535e8c7fae6082504dbd643d9f0ee0d9ec2f57450ede8ab0fdce6bf"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -42,7 +66,7 @@
         "revision": "35b2d12f16b5343bab53a84f9a714b084a7629e4",
         "sha256": "f9010097a6df481d2862f89baedac2533c624f14981ad35a776901143410d01a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36f07adb8535e8c7fae6082504dbd643d9f0ee0d9ec2f57450ede8ab0fdce6bf"
     }
   }
